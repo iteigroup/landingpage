@@ -72,7 +72,7 @@ class Workflow(TestCase):
 
     def test_links(self):
         self.e.full_clean()
-        self.e.meeting = "https://zoom.us.evil.example/j/12"
+        self.e.meeting = "http://zoom.us/j/12"
         with self.assertRaises(ValidationError):
             self.e.full_clean()
         self.e.platform = "Google Meet"
@@ -146,7 +146,7 @@ class Workflow(TestCase):
             "banner":SimpleUploadedFile("demo.png",buf.getvalue(),content_type="image/png"),
             "start_0":"2030-02-01","start_1":"09:00:00",
             "end_0":"2030-02-01","end_1":"10:00:00",
-            "early":"15","platform":"Google Meet","meeting":"https://meet.google.com/abc-defg-hij","status":"public","_save":"Save",
+            "early":"15","platform":"Google Meet","meeting":"https://hop.eigroup.io","status":"public","_save":"Save",
         })
         if response.status_code==200:self.fail(response.context["adminform"].form.errors.as_text())
         self.assertEqual(response.status_code,302)
@@ -164,3 +164,16 @@ class Workflow(TestCase):
             call_command("meeting",self.e.slug,provider)
             self.e.refresh_from_db()
             self.assertEqual(self.e.meeting,url)
+
+    def test_custom_meeting_domain(self):
+        for platform, link in [
+            ("Zoom", "https://hop.eigroup.io"),
+            ("Google Meet", "https://events.example.org/room?event=42"),
+        ]:
+            with self.subTest(platform=platform):
+                self.e.platform = platform
+                self.e.meeting = link
+                self.e.full_clean()
+                self.e.save()
+                with patch("events.views.timezone.now", return_value=self.e.start):
+                    self.assertRedirects(self.client.get("/duc/join"), link, fetch_redirect_response=False)

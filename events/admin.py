@@ -47,7 +47,7 @@ class Events(Owned):
     actions = ("copy_event", "publish", "hide", "cancel", "trash", "restore")
 
     class Media:
-        js = ("slug.js",)
+        js = ("slug.js", "meeting.js")
 
     def has_delete_permission(self, r, obj=None):
         return False

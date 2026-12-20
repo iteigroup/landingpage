@@ -112,23 +112,16 @@ class Event(Artwork):
             raise ValidationError({"banner": "Hãy tải banner sự kiện"})
         if self.start and self.end and self.end <= self.start:
             raise ValidationError({"end": "Phải sau thời điểm bắt đầu"})
-        url = urlsplit(self.meeting)
-        host = url.hostname or ""
-        valid = (
-            host == "meet.google.com"
-            if self.platform == "Google Meet"
-            else host == "zoom.us" or host.endswith(".zoom.us")
-        )
-        if (self.meeting or self.status == "public") and (
-            not valid
-            or url.scheme != "https"
-            or not url.path.strip("/")
-            or url.username
-            or "\\" in self.meeting
-        ):
-            raise ValidationError(
-                {"meeting": "Kiểm tra link HTTPS và nền tảng phòng họp"}
-            )
+        if self.status == "public" and not self.meeting:
+            raise ValidationError({"meeting": "Nhập link phòng họp để xuất bản."})
+        if self.meeting:
+            try:
+                url = urlsplit(self.meeting)
+                if (url.scheme != "https" or not url.hostname
+                        or url.username is not None or "\\" in self.meeting):
+                    raise ValueError
+            except ValueError:
+                raise ValidationError({"meeting": "Nhập link HTTPS hợp lệ, không kèm thông tin đăng nhập."})
         if self.replay and not self.replay.startswith("https://"):
             raise ValidationError({"replay": "Cần HTTPS"})
 
