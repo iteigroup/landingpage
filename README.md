@@ -21,7 +21,7 @@ SQLite, khóa phát triển và tệp tải lên nằm trong data/ và được 
 - Đăng nhập /admin/ bằng tài khoản vừa tạo. Tải logo và favicon chính thức tại Thương hiệu EI GROUP. SVG mặc định là bản dựng lại.
 - Với nhân viên, đánh dấu trạng thái nhân viên và gán nhóm Nhân viên sự kiện. Không cấp quyền quản lý tài khoản. Nhân viên chỉ quản lý sự kiện và xem khách đăng ký của mình.
 - Tạo sự kiện, kiểm tra đường dẫn, tải banner, đặt giờ GMT+7, nhập URL phòng họp HTTPS rồi lưu nháp. Dùng Xem trước trong danh sách. Khi sẵn sàng, chuyển sang Công khai. Sau khi chia sẻ nên giữ nguyên slug.
-- Nút tham gia chuyển hướng qua /<slug>/join. Giới hạn theo thời gian không xác thực danh tính. Dùng phòng chờ và chính sách của Zoom/Meet cho cuộc họp riêng.
+- Nút tham gia chuyển hướng qua /<slug>/join. Khách có thể bấm ngay sau khi công khai đến trước giờ kết thúc. Dùng phòng chờ và chính sách của Zoom/Meet cho cuộc họp riêng.
 - Thống kê theo phiên trình duyệt và lượt chuyển hướng, không đo người thực sự tham dự. Thêm ?utm_source=zalo để theo dõi chiến dịch. Mã QR mặc định gắn nguồn QR.
 - Mỗi lần lưu ảnh tạo WebP mới. Sao lưu và lập lịch xóa dữ liệu khách, ảnh cũ theo chính sách của đơn vị.
 

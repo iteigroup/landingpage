@@ -43,13 +43,13 @@ class Workflow(TestCase):
             response = self.client.get(path)
             self.assertContains(response, "Hội thảo")
             self.assertNotContains(response, self.e.meeting)
+            self.assertContains(response, 'href="/duc/join"')
         self.assertContains(self.client.get("/duc/calendar.ics"), "BEGIN:VEVENT")
         self.assertEqual(self.client.get("/duc/qr")["Content-Type"], "image/png")
 
     def test_boundaries(self):
         for moment, status in [
-            (self.now, 403),
-            (self.e.opens, 302),
+            (self.now, 302),
             (self.e.start, 302),
             (self.e.end, 403),
         ]:

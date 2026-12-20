@@ -81,8 +81,8 @@ def page(r, slug=None, action=None):
     base = e.get_absolute_url()
     url = r.build_absolute_uri(base) if settings.DEBUG else settings.PUBLIC_URL + base
     if action == "join":
-        if e.status != "public" or not e.opens <= now < e.end or not e.meeting:
-            return HttpResponse("Phòng chưa mở hoặc đã đóng", status=403)
+        if e.status != "public" or now >= e.end or not e.meeting:
+            return HttpResponse("Phòng không khả dụng", status=403)
         record(r, e, True)
         response = redirect(e.meeting)
         add_never_cache_headers(response)

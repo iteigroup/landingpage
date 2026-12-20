@@ -1,4 +1,3 @@
-from datetime import timedelta
 from urllib.parse import urlsplit
 from io import BytesIO
 from uuid import uuid4
@@ -124,10 +123,6 @@ class Event(Artwork):
                 raise ValidationError({"meeting": "Nhập link HTTPS hợp lệ, không kèm thông tin đăng nhập."})
         if self.replay and not self.replay.startswith("https://"):
             raise ValidationError({"replay": "Cần HTTPS"})
-
-    @property
-    def opens(self):
-        return self.start - timedelta(minutes=self.early)
 
     @property
     def phase(self):

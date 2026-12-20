@@ -12,7 +12,7 @@ $('#copy').onclick=async()=>{
 const data=$('aside').dataset, initial=performance.now(), join=$('#join')
 function update(){
  const now=+data.now+(performance.now()-initial)/1000
- const ended=now>=data.end,cancel=data.state==='cancel',open=now>=data.open,live=now>=data.start
+ const ended=now>=data.end,cancel=data.state==='cancel',live=now>=data.start
  let seconds=Math.max(0,Math.ceil(data.start-now))
  const units=[86400,3600,60,1]
  document.querySelectorAll('.timer b').forEach((el,i)=>{
@@ -20,15 +20,10 @@ function update(){
    seconds%=units[i]
  })
  $('.timer').hidden=live||cancel
- $('#notice').hidden=open||ended||cancel
- join.hidden=ended||cancel
+ if(join && (ended||cancel)) join.hidden=true
  if(live||cancel){
    $('#caption').textContent=$('#status').textContent=cancel?'Đã hủy':ended?'Đã kết thúc':'Đang diễn ra'
  }
- if(open&&!ended&&!cancel&&data.preview==='0'&&data.state==='public'){
-   join.href=join.dataset.link
-   join.setAttribute('aria-disabled','false')
- }else join.removeAttribute('href')
  if(ended||cancel){
    document.querySelectorAll('[data-modal="signup"],[data-modal="dates"]').forEach(el=>el.hidden=true)
    return

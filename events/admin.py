@@ -40,6 +40,7 @@ class Guests(Owned):
 
 @admin.register(Event)
 class Events(Owned):
+    exclude = ("early",)  # Preserve legacy values without enforcing an opening window.
     owner_field = "owner"
     list_display = ("title", "start", "platform", "phase_label", "actions_row")
     list_filter = ("status", "deleted", "platform")
