@@ -1,0 +1,6 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h2>{{ views }} lượt xem · {{ visitors }} khách · {{ clicks }} lượt vào phòng · {{ ratio }}% chuyển đổi · {{ e.guests.count }} đăng ký</h2>
+{% for name,rows in groups.items %}<h3>{{ name }}</h3>{% for item in rows %}<p>{{ item.device }}{{ item.source }} · {{ item.n }}</p>{% endfor %}{% endfor %}
+<h3>Lượt xem theo giờ</h3>{% for h in hours %}<p>{{ h.hour|date:"d/m H:i" }} <meter max="{{ views }}" value="{{ h.n }}"></meter> {{ h.n }}</p>{% endfor %}
+{% endblock %}

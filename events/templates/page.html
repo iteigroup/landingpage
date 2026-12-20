@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ e.seo|default:e.title }} | EI GROUP</title>
+<meta name="description" content="{{ e.summary|default:e.subtitle }}">
+<meta property="og:title" content="{{ e.seo|default:e.title }} | EI GROUP">
+<meta property="og:description" content="{{ e.summary|default:e.subtitle }} · {{ e.start|date:'H:i d/m/Y' }} (GMT+7)">
+<meta property="og:image" content="{{ image }}"><meta property="og:url" content="{{ url }}">
+<link rel="canonical" href="{{ url }}"><link rel="icon" href="{% if brand %}{{ brand.icon.url }}{% else %}/static/icon.svg{% endif %}">
+<link rel="stylesheet" href="/static/site.css"><script defer src="/static/site.js"></script>
+</head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 11l7-5m0 12-7-5"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="4"/><path d="M16 10l6-4v12l-6-4z"/></symbol>
+</defs></svg>
+<header><nav><a href="/"><img width="161" src="{% if brand %}{{ brand.logo.url }}{% else %}/static/logo.svg{% endif %}" alt="EI GROUP"></a>
+{% if preview %}<b>Xem trước</b>{% else %}
+<div class="tools">
+{% if e.status == 'public' and now < e.end %}<button data-modal="dates"><svg><use href="#calendar"/></svg>Thêm vào lịch</button>{% endif %}
+<button data-modal="links"><svg><use href="#share"/></svg>Chia sẻ</button></div>{% endif %}</nav></header>
+<main>
+<picture>{% if e.mobile %}<source media="(max-width:620px)" srcset="{{ e.mobile.url }}">{% endif %}<img class="hero" src="{% if e.banner %}{{ e.banner.url }}{% else %}/static/berlin.svg{% endif %}" alt="{{ e.title }}"></picture>
+<div class="info">
+<section>
+<span class="badge" id="status">{{ e.phase }}</span>
+<h1>{{ e.title }}</h1>
+{% if e.subtitle %}<p>{{ e.subtitle }}</p>{% endif %}
+<div class="line"><svg><use href="#calendar"/></svg>{{ e.start|date:"l, d/m/Y"|capfirst }}</div>
+<div class="line"><svg><use href="#time"/></svg>{{ e.start|date:"H:i" }} – {{ e.end|date:"H:i" }} {% if e.end|date:"Ymd" != e.start|date:"Ymd" %}{{ e.end|date:"d/m/Y" }}{% endif %}<small>(GMT+7)</small></div>
+{% if e.description %}<p>{{ e.description|linebreaksbr }}</p>{% endif %}
+{% if e.registration and e.status == "public" and now < e.end and not preview %}
+{% if request.GET.registered %}<p>✓ Đã ghi nhận đăng ký của bạn.</p>{% else %}<button class="text" data-modal="signup">Đăng ký tham dự →</button>{% endif %}
+{% endif %}
+</section>
+<aside data-now="{{ now|date:'U' }}" data-start="{{ e.start|date:'U' }}" data-end="{{ e.end|date:'U' }}" data-open="{{ e.opens|date:'U' }}" data-state="{{ e.status }}" data-preview="{{ preview|yesno:'1,0' }}">
+<h2 id="caption">Sự kiện bắt đầu sau</h2>
+<div class="timer"><div><b>00</b>Ngày</div><i>:</i><div><b>00</b>Giờ</div><i>:</i><div><b>00</b>Phút</div><i>:</i><div><b>00</b>Giây</div></div>
+<a class="cta" id="join" data-link="{{ base }}/join" aria-disabled="true"><svg><use href="#cam"/></svg>Tham gia qua {{ e.platform }} <span>→</span></a>
+<small id="notice">Phòng mở lúc {{ e.opens|date:"H:i, d/m" }} (GMT+7)</small>
+{% if e.replay and now >= e.end and e.status == 'public' %}<a class="cta" href="{{ e.replay }}">Xem lại sự kiện</a>{% endif %}
+</aside></div>
+<footer>© {% now "Y" %} EI GROUP <a href="https://eigroup.io">eigroup.io →</a></footer></main>
+<dialog id="dates"><button class="close" aria-label="Đóng">×</button><h3>Thêm vào lịch</h3><a href="{{ calendar }}" target="_blank" rel="noopener">Google Calendar →</a><a href="{{ base }}/calendar.ics">Tải tệp lịch (.ics)</a></dialog>
+<dialog id="links"><button class="close" aria-label="Đóng">×</button><h3>Chia sẻ sự kiện</h3><input readonly value="{{ url }}"><button id="copy">Sao chép liên kết</button><a href="{{ base }}/qr">Tải mã QR</a></dialog>
+<dialog id="signup"><button class="close" aria-label="Đóng">×</button><h3>Đăng ký tham dự</h3><form method="post" action="{{ base }}/register">{% csrf_token %}<label>Họ và tên<input name="name" required maxlength="100"></label><label>Email<input type="email" name="email" required maxlength="254"></label><p>EI GROUP sử dụng thông tin để quản lý đăng ký và nhắc lịch sự kiện.</p><button class="cta">Đăng ký</button></form></dialog>
+</body></html>

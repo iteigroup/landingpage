@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 102">
+<defs>
+<linearGradient id="g"><stop stop-color="#0d6083"/><stop offset="1" stop-color="#80b53e"/></linearGradient>
+<linearGradient id="a" x2=".4" y2="1"><stop stop-color="#189340"/><stop offset="1" stop-color="#e3e300"/></linearGradient>
+<linearGradient id="b"><stop stop-color="#69c6d4"/><stop offset="1" stop-color="#304a8c"/></linearGradient>
+</defs>
+<path fill="url(#a)" d="M12 83A50 50 0 0 1 81 10L51 39V21Q-1 26 12 83"/>
+<path fill="#27a03d" d="M51 21Q52 0 39 2Q11 9 4 34Q26 21 51 21"/>
+<path fill="url(#b)" d="M17 43A33 33 0 0 0 80 56L45 65L92 22A50 50 0 1 1 17 43"/>
+<path fill="#7b7b7b" d="M122 10h2v82h-2z"/>
+<text fill="url(#g)" x="136" y="84" font-family="DejaVu Sans,sans-serif" font-weight="900" font-size="90" textLength="398" lengthAdjust="spacingAndGlyphs">EI GROUP</text><text x="532" y="30" font-size="29" fill="#298060">®</text></svg>

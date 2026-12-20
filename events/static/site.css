@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fa;color:#102f43;font:16px/1.5 Arial,sans-serif}
+header{background:white;border-bottom:1px solid #e4ebee}
+nav,main{width:min(1096px,92%);margin:auto}
+nav,footer,.tools,button,.line,.cta,.timer{display:flex;align-items:center;gap:10px}
+nav,footer,.timer{justify-content:space-between}
+nav{height:80px}
+img{display:block}
+button,a{color:#116776;cursor:pointer;font:inherit;font-weight:600;text-decoration:none}
+button{border:1px solid #dae4e8;background:white;border-radius:24px;padding:10px 17px;font-size:14px;color:#204558}
+button:hover,a:hover{filter:brightness(.88)}
+button:hover{background:#edf6f6}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{width:100%;border-radius:22px;margin:28px 0 34px}
+.info{display:grid;grid-template-columns:1.24fr 1fr;gap:5%;align-items:start}
+section{padding:6px 0 0 4px;overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;color:#14764d;background:#dcf5e7;border-radius:30px;font-size:13px;font-weight:600}
+.badge:before{content:'';background:#26a56a;width:8px;height:8px;border-radius:50%}
+h1{font-size:clamp(30px,3vw,42px);line-height:1.19;letter-spacing:-1.4px;margin:16px 0 12px}
+p{color:#516779;margin:0 0 22px;line-height:1.6}
+.line{margin:12px 0;font-weight:600;gap:12px}
+.line svg{color:#15797d;width:21px;height:21px}
+small,footer{color:#5c7281;font-weight:400}
+aside{background:white;border:1px solid #dde7eb;box-shadow:0 8px 30px #16385309;border-radius:22px;text-align:center;padding:26px 30px 20px}
+h2{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 18px}
+.timer{margin-bottom:22px;gap:4px}
+.timer div{color:#52717d;font-size:13px;border-radius:13px;background:#edf6f6;padding:9px 0;flex:1}
+.timer b{display:block;color:#075b6d;font-size:36px;line-height:1.24;font-variant-numeric:tabular-nums}
+i{font: bold 25px Arial;color:#71949c;margin-bottom:18px}
+.cta,.cta:hover{background:linear-gradient(110deg,#09698b,#09846e);color:white;border-radius:13px;justify-content:center;padding:15px;font-size:17px;width:100%;border:none}
+.cta span{font-size:21px;line-height:1}
+[aria-disabled=true]{cursor:default;pointer-events:none}
+aside small{display:block;margin-top:11px}
+footer{border-top:1px solid #dce5ea;margin:36px 0 0;padding:20px 0;font-size:14px}
+.text{padding:6px 0;border:0;background:none;color:#087478;font-size:16px}
+dialog{width:min(90%,400px);padding:28px;border:none;border-radius:18px;color:inherit}
+dialog::backdrop{background:#09283688}
+dialog a{display:block;margin:16px 0}
+.close{position:absolute;right:12px;top:12px;font-size:22px;padding:2px 12px}
+input{width:100%;border:1px solid #cadade;border-radius:10px;padding:12px;margin:6px 0 16px;font:inherit}
+[hidden]{display:none!important}
+@media(max-width:800px){
+.info{display:block}.hero{margin:16px 0 20px;border-radius:14px}aside{margin-top:20px;padding:20px 15px}
+nav{height:64px}nav img{width:113px}.tools{gap:4px}nav button{font-size:12px;padding:8px;gap:4px}
+nav svg{width:15px}h1{margin-top:12px}p{margin-bottom:12px}.timer b{font-size:30px}.line{font-size:15px}
+}
+@media(max-width:375px){nav button svg{display:none}}

@@ -1,0 +1,48 @@
+x-app: &app
+  build: .
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    PRODUCTION: "1"
+    PGHOST: db
+    PGUSER: ei
+    PGDATABASE: events
+    PGPASSWORD: ${POSTGRES_PASSWORD:?}
+    SECRET_KEY: ${SECRET_KEY:?}
+  volumes:
+    - data:/app/data
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: events
+      POSTGRES_USER: ei
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ei", "-d", "events"]
+      interval: 5s
+      retries: 20
+  app:
+    <<: *app
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    <<: *app
+    depends_on: [app]
+    command: sh -c 'while true; do python manage.py notify; sleep 60; done'
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+volumes:
+  pg:
+  data:
+  tls:

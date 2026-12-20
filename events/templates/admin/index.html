@@ -1,0 +1,7 @@
+{% extends "admin/index.html" %}
+{% load dashboard %}
+{% block content %}
+{% counts user as totals %}
+<div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">{% for name,n in totals.items %}<div style="background:#07596b;color:white;flex:1;padding:18px;border-radius:12px">{{ name }}<br><strong style="font-size:28px">{{ n }}</strong></div>{% endfor %}</div>
+{{ block.super }}
+{% endblock %}

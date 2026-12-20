@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#50bebd"/><stop offset=".8" stop-color="#ffdd96"/></linearGradient>
+<linearGradient id="night"><stop stop-color="#052c42"/><stop offset=".38" stop-color="#06485a"/><stop offset=".69" stop-color="#065965" stop-opacity="0"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe2a3"/><stop offset="1" stop-color="#d57649"/></linearGradient>
+<pattern id="windows" width="18" height="23" patternUnits="userSpaceOnUse"><path fill="#ffe2a3" d="M4 4h6v11H4z"/></pattern>
+<g id="block"><path d="M0 0h68v133H0zM-5 0L34-29 73 0" fill="#32777a"/><path fill="url(#windows)" d="M6 0h56v123H6z"/></g>
+<g id="col"><path fill="#8b4332" d="M-17 0h36v132h-36z"/><path fill="url(#gold)" d="M-16 0H6l3 117h-27z"/><path stroke="#a7573c" stroke-width="2" d="M-11 5l-2 109M-4 5v109M2 5l1 109"/><path fill="#f8bf74" d="M-22 -7h44v8h-44zM-21 116h44v10h-44z"/></g>
+<g id="tree" fill="#064758"><path d="M-3 0h6v75h-6z"/><circle r="25"/><circle cy="24" cx="13" r="22"/><circle cy="20" cx="-14" r="20"/></g>
+<g id="horse" fill="#103e46"><path d="M0 0l-5-12 3-13 6 4 5 9 9 2 2 10h-4l-3-6H6L4 0z"/></g>
+</defs>
+<rect width="1200" height="380" fill="url(#sky)"/>
+<circle cx="936" cy="172" r="143" fill="#ffe595"/>
+<g fill="#fff3cb" opacity=".7"><path d="M493 138q70-7 89-23t59-7q45-38 78-1l99 13zM988 102l92-14q28-26 45-15 39-31 75-13v29zM682 185l95-18 124 12z"/></g>
+<path fill="#68a59a" d="M400 300v-80l70 7v-32h45v32h56v-27h22v42h40v-46h51v45h41v-22h30v27h65v-35h55v27h138v-43h43v19h32v-63h12v48h40v142z"/>
+<g fill="#195968"><path d="M674 322l9-207h6l9 207zM685 100V18h2v82"/><circle cx="686" cy="113" r="18"/><path stroke="#fdd391" stroke-width="3" d="M669 111h34M671 118h30M685 37v9M685 56v9"/></g>
+<use href="#block" x="510" y="226"/><use href="#block" x="578" y="214"/><use href="#block" x="646" y="245"/><use href="#block" x="714" y="222"/><use href="#block" x="1128" y="220"/>
+<g transform="translate(930 0) skewY(-4)">
+<path fill="#793e35" d="M-185 189h370v33h-370zM-170 198h340v139h-340z"/>
+<path fill="#184653" d="M-160 212h326v119h-326z"/>
+<use href="#col" x="-150" y="216"/><use href="#col" x="-92" y="216"/><use href="#col" x="-34" y="216"/><use href="#col" x="34" y="216"/><use href="#col" x="92" y="216"/><use href="#col" x="150" y="216"/>
+<path fill="#c26b43" d="M-180 146h360v59h-360z"/><path fill="#ffe09b" d="M-191 143h382v9h-382zM-184 182h368v6h-368zM-178 201h356v5h-356zM-93 130H93v13H-93z"/>
+<path stroke="#ffe09b" stroke-width="13" stroke-dasharray="5 11" d="M-173 165h348"/>
+<path fill="#164c51" d="M-70 130h140v-10H-70zM-13 120L0 70l13 50zM-2 90V51h4v39M0 62l-20-10 7 13 13 6 13-6 7-13z"/>
+<use href="#horse" x="-56" y="121"/><use href="#horse" x="-32" y="121"/><use href="#horse" x="18" y="121"/><use href="#horse" x="42" y="121"/>
+</g>
+<path fill="#0e525d" d="M0 356l1200-30v54H0z"/><path fill="#efa75d" d="M642 349l558-19v5zM732 380l220-39h42l-128 39zM1140 380l-108-38h34l134 27v11z"/>
+<use href="#tree" x="747" y="283"/><use href="#tree" x="1180" y="260"/><use href="#tree" x="614" y="297"/>
+<rect width="1200" height="380" fill="url(#night)"/>
+<path d="M345 332Q644 285 514 176T578 69" stroke="white" stroke-opacity=".64" fill="none" stroke-width="2" stroke-dasharray="7 7"/>
+<path fill="#fff" transform="translate(577 66) rotate(-18)" d="M0 0l-7-13 5-1 11 10h18L12-28h8L43-5q30-1 24 7l-24 3-23 22h-8L27 5H9L-2 14h-5z"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#fff" font-weight="bold">
+<g transform="translate(65 69)"><path d="M0 0h42v9H0z" fill="#121a23"/><path d="M0 9h42v9H0z" fill="#ef4638"/><path d="M0 18h42v9H0z" fill="#ffd44d"/></g>
+<text x="126" y="90" font-size="20" letter-spacing="5">HỘI THẢO ONLINE</text>
+<text x="57" y="186" font-size="87" letter-spacing="-4">DU HỌC</text>
+<text x="54" y="307" font-size="124" fill="#ffdb79" letter-spacing="-5">ĐỨC</text>
+</g></svg>

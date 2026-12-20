@@ -1,0 +1,166 @@
+from datetime import timedelta
+from io import BytesIO
+from unittest.mock import patch
+from PIL import Image
+from django.test import TestCase, override_settings
+from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
+from django.utils import timezone
+from django.core import mail
+from .models import Event, Guest
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+        },
+    }
+)
+class Workflow(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_superuser(username="owner")
+        self.now = timezone.now()
+        buf = BytesIO()
+        Image.new("RGB", (30, 20)).save(buf, "PNG")
+        self.e = Event.objects.create(
+            title="Hội thảo",
+            slug="duc",
+            platform="Zoom",
+            meeting="https://us02web.zoom.us/j/123456",
+            banner=SimpleUploadedFile("test.png", buf.getvalue()),
+            start=self.now + timedelta(hours=1),
+            end=self.now + timedelta(hours=2),
+            status="public",
+            owner=self.user,
+        )
+
+    def test_public(self):
+        for path in ["/", "/duc"]:
+            response = self.client.get(path)
+            self.assertContains(response, "Hội thảo")
+            self.assertNotContains(response, self.e.meeting)
+        self.assertContains(self.client.get("/duc/calendar.ics"), "BEGIN:VEVENT")
+        self.assertEqual(self.client.get("/duc/qr")["Content-Type"], "image/png")
+
+    def test_boundaries(self):
+        for moment, status in [
+            (self.now, 403),
+            (self.e.opens, 302),
+            (self.e.start, 302),
+            (self.e.end, 403),
+        ]:
+            with patch("events.views.timezone.now", return_value=moment):
+                response = self.client.get("/duc/join")
+                self.assertEqual(response.status_code, status)
+                if status == 302:
+                    self.assertEqual(response.url, self.e.meeting)
+        self.assertEqual(self.e.hits.filter(click=True).count(), 2)
+
+    def test_draft_cancel_deleted(self):
+        for status, deleted, expected in [
+            ("draft", False, 404),
+            ("cancel", False, 200),
+            ("public", True, 404),
+        ]:
+            Event.objects.update(status=status, deleted=deleted)
+            self.assertEqual(self.client.get("/duc").status_code, expected)
+            self.assertIn(self.client.get("/duc/join").status_code, [403, 404])
+
+    def test_links(self):
+        self.e.full_clean()
+        self.e.meeting = "https://zoom.us.evil.example/j/12"
+        with self.assertRaises(ValidationError):
+            self.e.full_clean()
+        self.e.platform = "Google Meet"
+        self.e.meeting = "https://meet.google.com/abc-defg-hij"
+        self.e.full_clean()
+        self.e.slug = "admin"
+        with self.assertRaises(ValidationError):
+            self.e.full_clean()
+
+    def test_admin(self):
+        self.client.force_login(self.user)
+        for path in [
+            "/admin/",
+            "/admin/events/event/",
+            "/admin/events/event/add/",
+            f"/admin/events/event/{self.e.pk}/stats/",
+            "/duc/preview",
+        ]:
+            self.assertEqual(self.client.get(path).status_code, 200)
+        self.assertEqual(
+            self.client.get("/admin/events/event/slug/", {"v": "Du học Đức"}).json()[
+                "value"
+            ],
+            "du-hoc-duc",
+        )
+
+    def test_staff(self):
+        call_command("staffgroup")
+        staff = User.objects.create(username="staff", is_staff=True)
+        staff.groups.add(
+            *self.user.groups.model.objects.filter(name="Nhân viên sự kiện")
+        )
+        self.client.force_login(staff)
+        self.assertNotContains(self.client.get("/admin/events/event/"), "Hội thảo")
+        self.assertEqual(self.client.get("/duc/preview").status_code, 404)
+        self.assertEqual(
+            self.client.get(f"/admin/events/event/{self.e.pk}/stats/").status_code, 404
+        )
+
+    @override_settings(EMAIL_HOST="localhost")
+    def test_registration(self):
+        for _ in range(2):
+            self.assertEqual(
+                self.client.post(
+                    "/duc/register", {"name": "An", "email": "an@example.org"}
+                ).status_code,
+                302,
+            )
+        self.assertEqual(Guest.objects.count(), 1)
+        Event.objects.update(start=self.now + timedelta(minutes=20))
+        call_command("notify")
+        call_command("notify")
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_upload(self):
+        f = BytesIO()
+        Image.new("RGB", (400, 200)).save(f, "PNG")
+        self.e.banner = SimpleUploadedFile(
+            "image.png", f.getvalue(), content_type="image/png"
+        )
+        self.e.full_clean()
+        self.e.save()
+        self.assertTrue(self.e.banner.name.endswith(".webp"))
+
+    def test_publish_from_admin(self):
+        self.client.force_login(self.user)
+        buf=BytesIO()
+        Image.new("RGB",(400,200)).save(buf,"PNG")
+        response=self.client.post("/admin/events/event/add/",{
+            "title":"Chào mừng","slug":"chao-mung",
+            "banner":SimpleUploadedFile("demo.png",buf.getvalue(),content_type="image/png"),
+            "start_0":"2030-02-01","start_1":"09:00:00",
+            "end_0":"2030-02-01","end_1":"10:00:00",
+            "early":"15","platform":"Google Meet","meeting":"https://meet.google.com/abc-defg-hij","status":"public","_save":"Save",
+        })
+        if response.status_code==200:self.fail(response.context["adminform"].form.errors.as_text())
+        self.assertEqual(response.status_code,302)
+        self.client.logout()
+        self.assertContains(self.client.get("/chao-mung"),"Chào mừng")
+
+    @patch("events.management.commands.meeting.requests.post")
+    @patch.dict("os.environ",{"ZOOM_TOKEN":"mock","GOOGLE_TOKEN":"mock"})
+    def test_provider_mapping(self,post):
+        self.e.status="draft"
+        self.e.save()
+        post.return_value.status_code=201
+        for provider,key,url in [("zoom","join_url","https://zoom.us/j/456"),("meet","meetingUri","https://meet.google.com/aaa-bbbb-ccc")]:
+            post.return_value.json.return_value={key:url}
+            call_command("meeting",self.e.slug,provider)
+            self.e.refresh_from_db()
+            self.assertEqual(self.e.meeting,url)
