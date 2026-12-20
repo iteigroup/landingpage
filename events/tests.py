@@ -177,3 +177,14 @@ class Workflow(TestCase):
                 self.e.save()
                 with patch("events.views.timezone.now", return_value=self.e.start):
                     self.assertRedirects(self.client.get("/duc/join"), link, fetch_redirect_response=False)
+
+    def test_preview_link_before_start(self):
+        self.client.force_login(self.user)
+        for status in ("public", "draft"):
+            self.e.status = status
+            self.e.save()
+            response = self.client.get("/duc/preview")
+            self.assertContains(response, f'href="{self.e.meeting}"')
+        self.client.logout()
+        self.assertEqual(self.client.get("/duc/preview").status_code, 404)
+        self.assertEqual(self.client.get("/duc/join").status_code, 404)

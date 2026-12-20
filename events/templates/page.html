@@ -37,7 +37,8 @@
 <aside data-now="{{ now|date:'U' }}" data-start="{{ e.start|date:'U' }}" data-end="{{ e.end|date:'U' }}" data-state="{{ e.status }}">
 <h2 id="caption">Sự kiện bắt đầu sau</h2>
 <div class="timer"><div><b>00</b>Ngày</div><i>:</i><div><b>00</b>Giờ</div><i>:</i><div><b>00</b>Phút</div><i>:</i><div><b>00</b>Giây</div></div>
-{% if e.meeting and e.status == "public" and now < e.end and not preview %}<a class="cta" id="join" href="{{ base }}/join"><svg><use href="#cam"/></svg>Tham gia qua {{ e.platform }} <span>→</span></a>{% endif %}
+{% if e.meeting and now < e.end and not e.deleted and e.status != "cancel" %}
+<a class="cta" id="join" href="{% if preview %}{{ e.meeting }}{% else %}{{ base }}/join{% endif %}"><svg><use href="#cam"/></svg>Tham gia qua {{ e.platform }} <span>→</span></a>{% endif %}
 {% if e.replay and now >= e.end and e.status == 'public' %}<a class="cta" href="{{ e.replay }}">Xem lại sự kiện</a>{% endif %}
 </aside></div>
 <footer>© {% now "Y" %} EI GROUP <a href="https://eigroup.io">eigroup.io →</a></footer></main>
