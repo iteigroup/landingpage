@@ -45,14 +45,19 @@ nav{height:64px}nav img{width:113px}.tools{gap:4px}nav button{font-size:12px;pad
 nav svg{width:15px}h1{margin-top:12px}p{margin-bottom:12px}.timer b{font-size:30px}.line{font-size:15px}
 }
 @media(max-width:375px){nav button svg{display:none}}
-.guide{margin-top:16px;text-align:left;font-size:15px}
-.guide summary{color:#096979;cursor:pointer;text-align:center;font-weight:600;padding:6px}
-.guide ol{padding-left:22px;margin-bottom:0}
-.guide li,.guide p{margin:10px 0}
-.guide a{text-decoration:underline}
-.code-box{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;margin:12px 0 4px;padding:12px;border-radius:12px;background:#edf6f6}
-.code-box label{grid-column:1/-1;font-size:13px}
-.code-box input{min-width:0;background:transparent;margin:0;border:0;padding:0;font-weight:bold;color:#075b6d}
-.code-box button{padding:8px 10px;font-size:13px}
+.guide{margin-top:22px;padding:20px 0 0;border-top:1px solid #dce7ea;text-align:left;font-size:15px}
+.guide h3{margin:0;font-size:18px;line-height:1.35}
+.guide ol{padding:0;margin:18px 0 0;list-style:none;counter-reset:step}
+.guide li{position:relative;padding-left:36px;margin:14px 0 0;color:#405969;counter-increment:step}
+.guide li::before{content:counter(step);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#e2f4ef;color:#076953;font:bold 13px/24px Arial;text-align:center}
+.guide p{margin:12px 0}
+.guide a{text-decoration:underline;text-underline-offset:3px}
+.code-box{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;margin-top:14px;padding:14px;border:1px dashed #83bfbe;border-radius:12px;background:#eff9f8}
+.code-box label{font-size:13px;color:#405969}
+.code-box input{min-width:0;background:transparent;margin:0;border:0;padding:0;font:bold 19px/1.4 monospace;color:#075b6d}
+.code-box button{grid-area:1/2/3/3;padding:10px;gap:6px;font-size:13px;color:#07695f;border-color:#badfda;border-radius:10px}
+.code-box svg{width:16px;height:16px}
 #copy-status{color:#087478;font-size:14px}
-@media(max-width:420px){.code-box{grid-template-columns:1fr}.code-box button{justify-content:center}}
+@media(max-width:400px),(min-width:801px) and (max-width:950px){
+.code-box{grid-template-columns:1fr}.code-box button{grid-area:auto;justify-content:center;margin-top:8px}
+}

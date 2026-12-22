@@ -201,6 +201,8 @@ class Workflow(TestCase):
             self.assertContains(response, f'readonly value="{code}"')
             self.assertNotContains(response, "privateToken")
             self.assertContains(response, "Sao chép mã")
+            self.assertContains(response, '<section class="guide"')
+            self.assertNotContains(response, "<details")
 
     def test_custom_code(self):
         self.e.meeting = "https://custom.example.org/j/123456789"

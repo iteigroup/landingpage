@@ -1,10 +1,10 @@
-<details class="guide">
-  <summary>Hướng dẫn tham gia bằng mã</summary>
+<section class="guide" aria-labelledby="guide-title">
+  <h3 id="guide-title">Hướng dẫn tham gia bằng mã</h3>
   {% if code %}
     <div class="code-box">
       <label for="room-code">{% if e.platform == "Zoom" %}ID cuộc họp Zoom{% else %}Mã Google Meet{% endif %}</label>
       <input id="room-code" readonly value="{{ code }}">
-      <button type="button" id="copy-code">Sao chép mã</button>
+      <button type="button" id="copy-code"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>Sao chép mã</button>
     </div>
     <div id="copy-status" role="status"></div>
   {% else %}
@@ -21,4 +21,4 @@
     <li>Chọn <b>Tham gia</b>, kiểm tra mic và camera rồi chọn <b>Tham gia ngay</b> hoặc <b>Yêu cầu tham gia</b>.</li>
   {% endif %}
   </ol>
-</details>
+</section>
