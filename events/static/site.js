@@ -33,14 +33,16 @@ function update(){
 update()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&performance.now()-initial>60000&&!$('dialog[open]'))location.reload()})
 
-$('#copy-code')?.addEventListener('click', async () => {
- const code = $('#room-code')
+for (const [field, label] of [['code','mã'], ['password','mật khẩu']]) {
+ $('#copy-'+field)?.addEventListener('click', async () => {
+ const code = $('#room-'+field)
  try {
    await navigator.clipboard.writeText(code.value)
-   $('#copy-status').textContent = 'Đã sao chép mã'
+   $('#copy-status').textContent = 'Đã sao chép '+label
  } catch {
    code.focus()
    code.select()
-   $('#copy-status').textContent = 'Mã đã được chọn. Hãy dùng lệnh Sao chép trên thiết bị.'
+   $('#copy-status').textContent = 'Đã chọn nội dung. Hãy dùng lệnh Sao chép trên thiết bị.'
  }
 })
+}

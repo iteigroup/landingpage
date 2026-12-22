@@ -5,14 +5,14 @@ from events.models import Event
 
 
 class Command(BaseCommand):
-    help = "Tạo phòng cho bản nháp bằng token OAuth của đơn vị tổ chức"
+    help = "Tạo phòng cho sự kiện đã hủy bằng token OAuth của đơn vị tổ chức"
 
     def add_arguments(self, parser):
         parser.add_argument("slug")
         parser.add_argument("provider", choices=["zoom", "meet"])
 
     def handle(self, slug, provider, **options):
-        event = Event.objects.get(slug=slug, status="draft", deleted=False)
+        event = Event.objects.get(slug=slug, status="cancel", deleted=False)
         zoom = provider == "zoom"
         key = "ZOOM_TOKEN" if zoom else "GOOGLE_TOKEN"
         if not os.getenv(key):
@@ -38,6 +38,8 @@ class Command(BaseCommand):
         if not 200 <= response.status_code < 300:
             raise CommandError(f"API HTTP {response.status_code}")
         event.meeting_code = ""
+        event.meeting_password = ""
+        event.show_password = False
         event.meeting = response.json()["join_url" if zoom else "meetingUri"]
         event.platform = "Zoom" if zoom else "Google Meet"
         event.full_clean()

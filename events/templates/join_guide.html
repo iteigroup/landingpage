@@ -6,6 +6,13 @@
       <input id="room-code" readonly value="{{ code }}">
       <button type="button" id="copy-code"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>Sao chép mã</button>
     </div>
+    {% if e.show_password and e.meeting_password %}
+    <div class="code-box">
+      <label for="room-password">Mật khẩu phòng họp</label>
+      <input id="room-password" readonly value="{{ e.meeting_password }}">
+      <button type="button" id="copy-password">Sao chép mật khẩu</button>
+    </div>
+    {% endif %}
     <div id="copy-status" role="status"></div>
   {% else %}
     <p>Nếu chưa có mã, hãy xem thư mời hoặc hỏi ban tổ chức. Bạn cũng có thể dùng nút tham gia phía trên.</p>
@@ -14,7 +21,7 @@
   {% if e.platform == "Zoom" %}
     <li>Mở ứng dụng Zoom và chọn <b>Tham gia</b> hoặc vào <a href="https://zoom.us/join" target="_blank" rel="noopener noreferrer">zoom.us/join</a>.</li>
     <li>Nhập ID cuộc họp và tên hiển thị nếu được hỏi, rồi chọn <b>Tham gia</b>.</li>
-    <li>Nếu Zoom yêu cầu mật mã, nhập mật mã trong thư mời. Chờ người chủ trì cho vào phòng nếu cần.</li>
+    <li>Nếu Zoom yêu cầu mật mã, nhập mật mã {% if e.show_password %}ở trên{% else %}trong thư mời{% endif %}. Chờ người chủ trì cho vào phòng nếu cần.</li>
   {% else %}
     <li>Mở ứng dụng Google Meet hoặc vào <a href="https://meet.google.com/" target="_blank" rel="noopener noreferrer">meet.google.com</a>.</li>
     <li>Chọn <b>Tham gia bằng mã</b> trên điện thoại hoặc nhập mã vào ô <b>Nhập mã hoặc đường liên kết</b> trên máy tính.</li>

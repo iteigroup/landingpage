@@ -60,9 +60,8 @@ class Workflow(TestCase):
                     self.assertEqual(response.url, self.e.meeting)
         self.assertEqual(self.e.hits.filter(click=True).count(), 2)
 
-    def test_draft_cancel_deleted(self):
+    def test_cancel_deleted(self):
         for status, deleted, expected in [
-            ("draft", False, 404),
             ("cancel", False, 200),
             ("public", True, 404),
         ]:
@@ -156,7 +155,7 @@ class Workflow(TestCase):
     @patch("events.management.commands.meeting.requests.post")
     @patch.dict("os.environ",{"ZOOM_TOKEN":"mock","GOOGLE_TOKEN":"mock"})
     def test_provider_mapping(self,post):
-        self.e.status="draft"
+        self.e.status="cancel"
         self.e.save()
         post.return_value.status_code=201
         for provider,key,url in [("zoom","join_url","https://zoom.us/j/456"),("meet","meetingUri","https://meet.google.com/aaa-bbbb-ccc")]:
@@ -180,14 +179,14 @@ class Workflow(TestCase):
 
     def test_preview_link_before_start(self):
         self.client.force_login(self.user)
-        for status in ("public", "draft"):
-            self.e.status = status
-            self.e.save()
-            response = self.client.get("/duc/preview")
-            self.assertContains(response, f'href="{self.e.meeting}"')
+        response = self.client.get("/duc/preview")
+        self.assertContains(response, f'href="{self.e.meeting}"')
+        self.e.status = "cancel"
+        self.e.save()
+        self.assertNotContains(self.client.get("/duc/preview"), 'id="join"')
         self.client.logout()
         self.assertEqual(self.client.get("/duc/preview").status_code, 404)
-        self.assertEqual(self.client.get("/duc/join").status_code, 404)
+        self.assertEqual(self.client.get("/duc/join").status_code, 403)
 
     def test_join_guide(self):
         for platform, link, code in [
@@ -214,3 +213,26 @@ class Workflow(TestCase):
         self.e.status = "cancel"
         self.e.save()
         self.assertNotContains(self.client.get("/duc"), "0123456789")
+
+    def test_password_visibility(self):
+        self.e.meeting_code = "123456789"
+        self.e.meeting_password = "Room-042"
+        self.e.save()
+        self.assertNotContains(self.client.get("/duc"), "Room-042")
+        self.e.show_password = True
+        self.e.save()
+        self.assertContains(self.client.get("/duc"), "Room-042")
+        self.e.status = "cancel"
+        self.e.save()
+        self.assertNotContains(self.client.get("/duc"), "Room-042")
+
+    def test_status_buttons(self):
+        self.client.force_login(self.user)
+        response = self.client.get("/admin/events/event/add/")
+        self.assertContains(response, 'type="radio" name="status"', count=2)
+        self.assertNotContains(response, "Bản nháp")
+        self.assertNotContains(response, '<select name="status"')
+
+    def test_unpublished_cancel_is_private(self):
+        Event.objects.update(was_public=False, status="cancel")
+        self.assertEqual(self.client.get("/duc").status_code, 404)

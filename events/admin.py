@@ -43,11 +43,13 @@ class Events(Owned):
     exclude = ("early",)  # Preserve legacy values without enforcing an opening window.
     owner_field = "owner"
     list_display = ("title", "start", "platform", "phase_label", "actions_row")
-    list_filter = ("status", "deleted", "platform")
+    radio_fields = {"status": admin.HORIZONTAL}
+    list_filter = ("deleted", "platform")
     search_fields = ("title", "slug")
-    actions = ("copy_event", "publish", "hide", "cancel", "trash", "restore")
+    actions = ("copy_event", "trash", "restore")
 
     class Media:
+        css = {"all": ("event-admin.css",)}
         js = ("slug.js", "meeting.js")
 
     def has_delete_permission(self, r, obj=None):
@@ -121,7 +123,7 @@ class Events(Owned):
             },
         )
 
-    @admin.action(description="Nhân bản thành bản nháp", permissions=["add"])
+    @admin.action(description="Nhân bản ở trạng thái đã hủy", permissions=["add"])
     def copy_event(self, r, qs):
         from uuid import uuid4
 
@@ -129,26 +131,17 @@ class Events(Owned):
             e.pk = None
             e.owner = r.user
             e.slug = e.slug[:90] + "-" + uuid4().hex[:8]
-            e.status = "draft"
+            e.status = "cancel"
+            e.was_public = False
+            e.show_password = False
+            e.meeting_password = ""
             e.deleted = False
             e.save()
-
-    @admin.action(description="Xuất bản", permissions=["change"])
-    def publish(self, r, qs):
-        qs.exclude(meeting="").exclude(banner="").update(status="public")
-
-    @admin.action(description="Tạm ẩn", permissions=["change"])
-    def hide(self, r, qs):
-        qs.update(status="draft")
-
-    @admin.action(description="Hủy sự kiện", permissions=["change"])
-    def cancel(self, r, qs):
-        qs.update(status="cancel")
 
     @admin.action(description="Chuyển vào thùng rác", permissions=["change"])
     def trash(self, r, qs):
         qs.update(deleted=True)
 
-    @admin.action(description="Khôi phục thành bản nháp", permissions=["change"])
+    @admin.action(description="Khôi phục ở trạng thái đã hủy", permissions=["change"])
     def restore(self, r, qs):
-        qs.update(deleted=False, status="draft")
+        qs.update(deleted=False, status="cancel", was_public=False, show_password=False)

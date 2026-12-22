@@ -83,6 +83,18 @@ class Event(Artwork):
         help_text="Nhập ID Zoom hoặc mã Google Meet cho link tùy chỉnh. Để trống để tự nhận từ link chuẩn. Không nhập mật khẩu.",
     )
 
+    meeting_password = models.CharField("Mật khẩu phòng họp", max_length=64, blank=True)
+    show_password = models.BooleanField(
+        "Hiển thị mật khẩu cạnh mã tham gia", default=False,
+        help_text="Khi bật, bất kỳ ai xem trang sự kiện đều thấy mật khẩu phòng họp.",
+    )
+    was_public = models.BooleanField(default=False, editable=False)
+
+    def save(self, *args, **kwargs):
+        if self.status == "public":
+            self.was_public = True
+        super().save(*args, **kwargs)
+
     @property
     def join_code(self):
         if self.meeting_code:
@@ -103,8 +115,8 @@ class Event(Artwork):
     status = models.CharField(
         "Trạng thái",
         max_length=12,
-        choices=[("draft", "Bản nháp"), ("public", "Công khai"), ("cancel", "Đã hủy")],
-        default="draft",
+        choices=[("public", "Công khai"), ("cancel", "Đã hủy")],
+        default="public",
     )
     deleted = models.BooleanField("Thùng rác", default=False, editable=False)
     seo = models.CharField("Tiêu đề SEO", blank=True, max_length=180)
@@ -143,6 +155,10 @@ class Event(Artwork):
                     raise ValueError
             except ValueError:
                 raise ValidationError({"meeting": "Nhập link HTTPS hợp lệ, không kèm thông tin đăng nhập."})
+        if self.show_password and not self.meeting_password:
+            raise ValidationError({"meeting_password": "Nhập mật khẩu hoặc tắt hiển thị mật khẩu."})
+        if self.show_password and not self.join_code:
+            raise ValidationError({"meeting_code": "Nhập mã tham gia để hiển thị cùng mật khẩu."})
         if self.replay and not self.replay.startswith("https://"):
             raise ValidationError({"replay": "Cần HTTPS"})
 

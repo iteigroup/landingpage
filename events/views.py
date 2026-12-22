@@ -65,7 +65,7 @@ def ics_text(s):
 
 def page(r, slug=None, action=None):
     now = timezone.now()
-    public = Event.objects.filter(deleted=False).exclude(status="draft")
+    public = Event.objects.filter(deleted=False).filter(was_public=True)
     preview = action == "preview"
     if not slug:
         active = public.filter(status="public", end__gt=now).order_by("start")

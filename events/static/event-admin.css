@@ -1,0 +1,14 @@
+.field-status div.radiolist{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0}
+.field-status div.radiolist>div{padding:0;margin:0}
+.field-status div.radiolist label{
+ --tone:#137844;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ box-sizing:border-box;min-width:136px;min-height:44px;padding:10px 18px;margin:0;
+ border:2px solid var(--tone);border-radius:10px;background:white;color:var(--tone);
+ font-size:15px;font-weight:700;cursor:pointer
+}
+.field-status div.radiolist label:has([value="cancel"]){--tone:#bb2636}
+.field-status div.radiolist label:has(:checked){background:var(--tone);color:white}
+.field-status div.radiolist label:has(:checked)::before{content:"✓"}
+.field-status div.radiolist label:has(:focus-visible){outline:3px solid #569edf;outline-offset:3px}
+.field-status div.radiolist input{position:absolute;opacity:0;width:1px;height:1px}
