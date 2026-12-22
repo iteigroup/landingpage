@@ -4,13 +4,13 @@
     <div class="code-box">
       <label for="room-code">{% if e.platform == "Zoom" %}ID cuộc họp Zoom{% else %}Mã Google Meet{% endif %}</label>
       <input id="room-code" readonly value="{{ code }}">
-      <button type="button" id="copy-code"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>Sao chép mã</button>
+      <button type="button" id="copy-code">{% include "copy_icon.html" %}Sao chép mã</button>
     </div>
     {% if e.show_password and e.meeting_password %}
     <div class="code-box">
       <label for="room-password">Mật khẩu phòng họp</label>
       <input id="room-password" readonly value="{{ e.meeting_password }}">
-      <button type="button" id="copy-password">Sao chép mật khẩu</button>
+      <button type="button" id="copy-password">{% include "copy_icon.html" %}Sao chép mật khẩu</button>
     </div>
     {% endif %}
     <div id="copy-status" role="status"></div>
