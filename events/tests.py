@@ -188,3 +188,27 @@ class Workflow(TestCase):
         self.client.logout()
         self.assertEqual(self.client.get("/duc/preview").status_code, 404)
         self.assertEqual(self.client.get("/duc/join").status_code, 404)
+
+    def test_join_guide(self):
+        for platform, link, code in [
+            ("Zoom", "https://us02web.zoom.us/j/12345678901?pwd=privateToken", "12345678901"),
+            ("Google Meet", "https://meet.google.com/abc-defg-hij?authuser=1", "abc-defg-hij"),
+        ]:
+            self.e.platform = platform
+            self.e.meeting = link
+            self.e.save()
+            response = self.client.get("/duc")
+            self.assertContains(response, f'readonly value="{code}"')
+            self.assertNotContains(response, "privateToken")
+            self.assertContains(response, "Sao chép mã")
+
+    def test_custom_code(self):
+        self.e.meeting = "https://custom.example.org/j/123456789"
+        self.e.save()
+        self.assertContains(self.client.get("/duc"), "Nếu chưa có mã")
+        self.e.meeting_code = "0123456789"
+        self.e.save()
+        self.assertContains(self.client.get("/duc"), 'readonly value="0123456789"')
+        self.e.status = "cancel"
+        self.e.save()
+        self.assertNotContains(self.client.get("/duc"), "0123456789")

@@ -37,6 +37,7 @@ class Command(BaseCommand):
         )
         if not 200 <= response.status_code < 300:
             raise CommandError(f"API HTTP {response.status_code}")
+        event.meeting_code = ""
         event.meeting = response.json()["join_url" if zoom else "meetingUri"]
         event.platform = "Zoom" if zoom else "Google Meet"
         event.full_clean()

@@ -1,3 +1,4 @@
+import re
 from urllib.parse import urlsplit
 from io import BytesIO
 from uuid import uuid4
@@ -77,6 +78,27 @@ class Event(Artwork):
         choices=[("Zoom", "Zoom"), ("Google Meet", "Google Meet")],
     )
     meeting = models.URLField("Phòng họp", blank=True, max_length=1000)
+    meeting_code = models.CharField(
+        "Mã tham gia công khai", max_length=64, blank=True,
+        help_text="Nhập ID Zoom hoặc mã Google Meet cho link tùy chỉnh. Để trống để tự nhận từ link chuẩn. Không nhập mật khẩu.",
+    )
+
+    @property
+    def join_code(self):
+        if self.meeting_code:
+            return self.meeting_code
+        url = urlsplit(self.meeting)
+        host = url.hostname or ""
+        if self.platform == "Zoom" and any(
+            host == domain or host.endswith("." + domain) for domain in ("zoom.us", "zoom.com")
+        ):
+            match = re.fullmatch(r"/(?:j|s|w|wc/join)/([0-9]{9,11})/?", url.path)
+        elif self.platform == "Google Meet" and host == "meet.google.com":
+            match = re.fullmatch(r"/([a-z]{3}-[a-z]{4}-[a-z]{3})/?", url.path, re.I)
+        else:
+            return ""
+        return match.group(1) if match else ""
+
     replay = models.URLField("Xem lại", blank=True)
     status = models.CharField(
         "Trạng thái",

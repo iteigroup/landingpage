@@ -20,7 +20,7 @@ function update(){
    seconds%=units[i]
  })
  $('.timer').hidden=live||cancel
- if(join && (ended||cancel)) join.hidden=true
+ if(join && (ended||cancel)){ join.hidden=true; $(".guide").hidden=true }
  if(live||cancel){
    $('#caption').textContent=$('#status').textContent=cancel?'Đã hủy':ended?'Đã kết thúc':'Đang diễn ra'
  }
@@ -32,3 +32,15 @@ function update(){
 }
 update()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&performance.now()-initial>60000&&!$('dialog[open]'))location.reload()})
+
+$('#copy-code')?.addEventListener('click', async () => {
+ const code = $('#room-code')
+ try {
+   await navigator.clipboard.writeText(code.value)
+   $('#copy-status').textContent = 'Đã sao chép mã'
+ } catch {
+   code.focus()
+   code.select()
+   $('#copy-status').textContent = 'Mã đã được chọn. Hãy dùng lệnh Sao chép trên thiết bị.'
+ }
+})
