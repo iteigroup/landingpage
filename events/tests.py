@@ -236,3 +236,14 @@ class Workflow(TestCase):
     def test_unpublished_cancel_is_private(self):
         Event.objects.update(was_public=False, status="cancel")
         self.assertEqual(self.client.get("/duc").status_code, 404)
+
+    def test_shared_banner(self):
+        Event.objects.filter(pk=self.e.pk).update(mobile="legacy-mobile.webp")
+        response = self.client.get("/duc")
+        self.assertContains(response, f'class="hero" src="{self.e.banner.url}"')
+        self.assertNotContains(response, "legacy-mobile.webp")
+        self.client.force_login(self.user)
+        for path in ("add", f"{self.e.pk}/change"):
+            form = self.client.get(f"/admin/events/event/{path}/")
+            self.assertContains(form, 'name="banner"')
+            self.assertNotContains(form, 'name="mobile"')

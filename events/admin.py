@@ -40,7 +40,7 @@ class Guests(Owned):
 
 @admin.register(Event)
 class Events(Owned):
-    exclude = ("early",)  # Preserve legacy values without enforcing an opening window.
+    exclude = ("early", "mobile")  # Keep legacy data out of the form.
     owner_field = "owner"
     list_display = ("title", "start", "platform", "phase_label", "actions_row")
     radio_fields = {"status": admin.HORIZONTAL}

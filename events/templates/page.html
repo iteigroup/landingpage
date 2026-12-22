@@ -21,7 +21,7 @@
 {% if e.status == 'public' and now < e.end %}<button data-modal="dates"><svg><use href="#calendar"/></svg>Thêm vào lịch</button>{% endif %}
 <button data-modal="links"><svg><use href="#share"/></svg>Chia sẻ</button></div>{% endif %}</nav></header>
 <main>
-<picture>{% if e.mobile %}<source media="(max-width:620px)" srcset="{{ e.mobile.url }}">{% endif %}<img class="hero" src="{% if e.banner %}{{ e.banner.url }}{% else %}/static/berlin.svg{% endif %}" alt="{{ e.title }}"></picture>
+<img class="hero" src="{% if e.banner %}{{ e.banner.url }}{% else %}/static/berlin.svg{% endif %}" alt="{{ e.title }}">
 <div class="info">
 <section>
 <span class="badge" id="status">{{ e.phase }}</span>
